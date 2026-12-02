@@ -6,7 +6,7 @@ general: # General configuration
 
 # Connected Modules
 modules:
-  module_13: # Arbitrary name of module, defines folder name with chip sub folders
+  module_0: # Arbitrary name of module, defines folder name with chip sub folders
     identifier: "unknown" # Module/wafer/PCB identifier, has to be given (e.g. SCC number)
     chip_0: # Arbitrary name of chip, defines folder name with chip data
       chip_sn: "W02R17"

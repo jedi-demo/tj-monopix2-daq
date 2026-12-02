@@ -1,0 +1,46 @@
+measurement: 20261119_090854_analog_scan
+scan_time: '20261119_090854'
+chip: W05R24
+median_hits: 100.0
+std_hits: 486.6748354245801
+cutoff: 100.0
+masked_pixels:
+- row: 511
+  col: 511
+  hits: 999999.0
+- row: 19
+  col: 276
+  hits: 118.0
+- row: 41
+  col: 356
+  hits: 58888.0
+- row: 44
+  col: 272
+  hits: 1700.0
+- row: 45
+  col: 385
+  hits: 109.0
+- row: 78
+  col: 281
+  hits: 1853.0
+- row: 149
+  col: 386
+  hits: 734.0
+- row: 176
+  col: 289
+  hits: 133.0
+- row: 203
+  col: 280
+  hits: 110.0
+- row: 345
+  col: 382
+  hits: 1979.0
+- row: 350
+  col: 285
+  hits: 615.0
+- row: 372
+  col: 344
+  hits: 294.0
+- row: 488
+  col: 228
+  hits: 151662.0

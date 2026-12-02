@@ -19,12 +19,12 @@ scan_configuration:
 
 scan_configuration_per_chip:
 
-  module_13:
+  module_0:
 
     chip_0: #W02R17
       #start_column: 222
       #stop_column: 223
-      ruta_mask: /home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_0/20261119_090854_analog_scan/masked_pixels_20261119_090854_W02R17.yaml
+      ruta_mask: output_data/module_0/chip_0/masked_pixels_W02R17.yaml
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_0/20261118_104811_analog_scan/masked_pixels_20261118_104811_W02R17.yaml  
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_11/chip_0/20261105_130917_analog_scan/masked_pixels.yaml
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_10/chip_0/20261026_084547_analog_scan/masked_pixels.yaml
@@ -38,7 +38,7 @@ scan_configuration_per_chip:
     chip_1: #W05R24
       #start_column: 0
       #stop_column: 223
-      ruta_mask: /home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_1/20261119_090854_analog_scan/masked_pixels_20261119_090854_W05R24.yaml
+      ruta_mask: output_data/module_0/chip_1/masked_pixels_W05R24.yaml
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_1/20261118_105740_analog_scan/masked_pixels_20261118_105740_W05R24.yaml
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_0/chip_0/masked_pixels_good.yaml
       col_bad: [44, 45, 118, 119, 239, 240]
@@ -51,7 +51,7 @@ scan_configuration_per_chip:
     chip_2: #W15R12
       #start_column: 222
       #stop_column: 223
-      ruta_mask: /home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_2/20261119_093712_analog_scan/masked_pixels_20261119_093712_W15R12.yaml
+      ruta_mask: output_data/module_0/chip_2/masked_pixels_W15R12.yaml
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_2/20261118_131957_source_scan/masked_pixels_20261118_131957_W15R12.yaml
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_13/chip_2/20261118_104811_analog_scan/masked_pixels_20261118_104811_W15R12.yaml 
       #/home/pixlab/dgalacho/tj-monopix2-daq/tjmonopix2/scans/output_data/module_0/chip_0/masked_pixels.yaml

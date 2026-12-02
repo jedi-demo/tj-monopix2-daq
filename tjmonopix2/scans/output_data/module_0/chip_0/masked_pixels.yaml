@@ -1,0 +1,8 @@
+measurement: 20260925_145841_analog_scan
+median_hits: 100.0
+std_hits: 1339.1531421330326
+cutoff: 100.0
+masked_pixels:
+- row: 511
+  col: 511
+  hits: 999999.0
