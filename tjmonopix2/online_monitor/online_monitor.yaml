@@ -12,6 +12,13 @@ converter :
         backend : tcp://127.0.0.1:5601
         analyze_tdc : False  #  Enable interpretation of TDC words
         noisy_threshold : 3  # Pixels per readout above noisy_threshold * median occupancy
+        rx_id : 2
+    W15R12:
+        kind : tjmonopix2_inter
+        frontend : tcp://127.0.0.1:5502
+        backend : tcp://127.0.0.1:5602
+        analyze_tdc : False  #  Enable interpretation of TDC words
+        noisy_threshold : 3  # Pixels per readout above noisy_threshold * median occupancy
         rx_id : 3
         
 receiver :
@@ -21,6 +28,9 @@ receiver :
     W05R24 :
         kind : tjmonopix2_recv
         frontend : tcp://127.0.0.1:5601
+    W15R12 :
+        kind : tjmonopix2_recv
+        frontend : tcp://127.0.0.1:5602
 
 # producer_sim:
 #     TJ2 :
