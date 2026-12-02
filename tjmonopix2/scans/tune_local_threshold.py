@@ -19,19 +19,6 @@ from tjmonopix2.analysis import online as oa
 
 import yaml, json, argparse
 
-scan_configuration = {
-    'start_column': 300,
-    'stop_column': 301,
-    'start_row': 0,
-    'stop_row': 512,
-
-    'n_injections': 100,
-
-    # Target threshold
-    'VCAL_LOW': 30,
-    'VCAL_HIGH': 60
-}
-
 
 class TDACTuning(ScanBase):
     scan_id = 'local_threshold_tuning'
@@ -141,7 +128,7 @@ class TDACTuning(ScanBase):
         self.log.success('Mean TDAC is {0:1.2f}.'.format(mean_tdac))
         self.chip.masks['tdac'][start_column:stop_column, start_row:stop_row] = self.data.tdac_map[start_column:stop_column, start_row:stop_row]
         submatrix_data = self.data.tdac_map[start_column:stop_column, start_row:stop_row]
-        np.save(f"TDAC_{self.chip.chip_sn}_20vcal.npy", submatrix_data)
+        np.save(f"TDAC_{self.chip.chip_sn}_50vcal_igual.npy", submatrix_data)
 
     def analyze_data_online(self, data_tuple, receiver):
         raw_data = data_tuple[0]
