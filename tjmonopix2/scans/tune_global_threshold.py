@@ -68,10 +68,23 @@ class GDACTuning(ScanBase):
             Bits to toggle during tuning. Should be monotone.
         '''
 
+        #def update_best_gdacs(mean_occ, best_gdacs, best_gdac_offsets):
+         #   if np.abs(mean_occ - n_injections / 2.) < best_gdac_offsets:
+          #      best_gdac_offsets = np.abs(mean_occ - n_injections / 2.)
+           #     best_gdacs = gdac_new
+            #return best_gdacs, best_gdac_offsets
         def update_best_gdacs(mean_occ, best_gdacs, best_gdac_offsets):
-            if np.abs(mean_occ - n_injections / 2.) < best_gdac_offsets:
-                best_gdac_offsets = np.abs(mean_occ - n_injections / 2.)
+            offset = np.abs(mean_occ - n_injections / 2.)
+            if offset < best_gdac_offsets:
+                best_gdac_offsets = offset
                 best_gdacs = gdac_new
+            elif offset == best_gdac_offsets:
+                if mean_occ > n_injections / 2. and gdac_new < best_gdacs:
+                    best_gdacs = gdac_new
+                    best_gdac_offsets = offset
+                elif mean_occ < n_injections / 2. and gdac_new > best_gdacs:
+                    best_gdacs = gdac_new
+                    best_gdac_offsets = offset
             return best_gdacs, best_gdac_offsets
 
         def write_gdac_registers(gdac):
@@ -105,6 +118,7 @@ class GDACTuning(ScanBase):
             # Thus keep track of best solution and set at the end if needed
             if not scan_param_id:  # First iteration --> initialize best gdac settings
                 best_gdac_offset = np.abs(mean_occ - n_injections / 2.)
+                best_gdacs = gdac_new
             else:  # Update better settings
                 best_gdacs, best_gdac_offset = update_best_gdacs(mean_occ, best_gdacs, best_gdac_offset)
 
