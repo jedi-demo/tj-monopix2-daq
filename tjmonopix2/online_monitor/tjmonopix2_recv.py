@@ -77,6 +77,23 @@ class TJMonopix2(Receiver):
         plot.addItem(self.occupancy_img)
 
         dock_occcupancy.addWidget(plot)
+        
+        self.occupancy_colorbar = pg.ColorBarItem(
+            values=(0, 1),
+            colorMap='plasma',
+            label='Occupancy [hits/pixel]'
+        )
+        dock_occcupancy.addWidget(plot)
+
+        self.occupancy_colorbar = pg.ColorBarItem(
+            values=(0, 1),
+            colorMap='plasma',
+            label='Occupancy'
+        )
+        self.occupancy_colorbar.setImageItem(
+            self.occupancy_img,
+            insert_in=plot.getPlotItem()
+        )
 
         tot_plot_widget = pg.PlotWidget(background="w")
         self.tot_plot = tot_plot_widget.plot(np.linspace(-0.5, 15.5, 17),
@@ -126,7 +143,15 @@ class TJMonopix2(Receiver):
     def refresh_data(self):
         
         if self.occupancy_data is not None:
-            self.occupancy_img.setImage(self.occupancy_data[:, :], autoDownSample=True)
+            max_occupancy = max(1, int(np.max(self.occupancy_data)))
+            levels = (0, max_occupancy)
+
+            self.occupancy_img.setImage(
+                self.occupancy_data,
+                autoDownSample=True,
+                levels=levels
+            )
+            self.occupancy_colorbar.setLevels(levels)
         if self.tot_data is not None:
             self.tot_plot.setData(x=np.arange(-0.5, 128.5, 1),
                                   y=self.tot_data, fillLevel=0,
