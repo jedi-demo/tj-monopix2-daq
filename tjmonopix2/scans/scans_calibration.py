@@ -14,6 +14,7 @@ from tjmonopix2.scans.scan_analog import AnalogScan
 from tjmonopix2.scans.tune_global_threshold import GDACTuning
 from tjmonopix2.scans.tune_local_threshold import TDACTuning
 from tqdm import tqdm
+import logging
 
 scan_configuration = {
     #'chip_sn': "chipSN",
@@ -44,27 +45,48 @@ scan_configuration = {
 }
 
 
+import logging
+
 class CalibrationScan():
     scan_id = 'calibration_scan'
-    stop_scan = threading.Event()
 
     def __init__(self, scan_config, scan_config_per_chip=None, bench_config=None):
         self.scan_config = scan_config
         self.scan_config_per_chip = scan_config_per_chip
         self.bench_config = bench_config
+        self.stop_scan = threading.Event()  
+        self._current = None
+
+    @property
+    def daq(self):
+        return getattr(self._current, 'daq', None)
+
+    @property
+    def initialized(self):
+        return self._current is not None and getattr(self._current, 'initialized', False)
+
+    def _run_one(self, scan_cls, tolerate_errors=False):
+        if self.stop_scan.is_set():
+            return
+        try:
+            with scan_cls(scan_config=self.scan_config,
+                          scan_config_per_chip=self.scan_config_per_chip,
+                          bench_config=self.bench_config) as scan:
+                self._current = scan
+                try:
+                    scan.start()
+                finally:
+                    self._current = None 
+        except Exception:
+            if not tolerate_errors:
+                raise
+            logging.getLogger(self.__class__.__name__).exception(
+                '%s failed, continuing', scan_cls.__name__)
 
     def run_calibrations(self):
-        try:
-            with AnalogScan(scan_config=self.scan_config) as scan:
-                scan.start()
-        except:
-            pass
-        with GDACTuning(scan_config=self.scan_config) as scan:
-            scan.start()
-        with TDACTuning(scan_config=self.scan_config) as scan:
-            scan.start()
-        with ThresholdScan(scan_config=self.scan_config) as scan:
-            scan.start()
+        self._run_one(AnalogScan, tolerate_errors=True) 
+        for scan_cls in (AnalogScan, GDACTuning, TDACTuning, ThresholdScan):
+            self._run_one(scan_cls)
 
 
 if __name__ == "__main__":
